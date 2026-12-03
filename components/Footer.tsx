@@ -4,13 +4,17 @@ import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 const socials = [
   {
     name: "Instagram",
-    href: "https://instagram.com/your-cafe",
+    href: "https://www.instagram.com/arbabianscafe/?hl=en",
     Icon: FaInstagram,
   },
-  { name: "TikTok", href: "https://tiktok.com/@your-cafe", Icon: FaTiktok },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@arbabianscafe",
+    Icon: FaTiktok,
+  },
   {
     name: "Facebook",
-    href: "https://facebook.com/your-cafe",
+    href: "https://www.facebook.com/p/Arbabians-Cafe-61577833860483/",
     Icon: FaFacebookF,
   },
 ];
@@ -63,15 +67,15 @@ const Footer = () => {
             <li className="flex items-center justify-center gap-2 md:justify-start">
               <Phone size={16} className="shrink-0 text-gold" />
               <a
-                href="tel:+920000000000"
+                href="tel:+92 314 1100252"
                 className="duration-300 hover:text-gold"
               >
-                +92 000 0000000
+                +92 314 1100252
               </a>
             </li>
             <li className="flex items-center justify-center gap-2 md:justify-start">
               <MapPin size={16} className="shrink-0 text-gold" />
-              <span>Your address here</span>
+              <span>Hussain abad, Hazara Town, Quetta</span>
             </li>
           </ul>
 
