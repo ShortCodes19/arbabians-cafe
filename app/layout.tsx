@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Arbabians Cafe",
     type: "website",
-    images: [{ url: "/cafe.webp", alt: "Arbabians Cafe" }],
+    images: [{ url: "/cafe.jpg", alt: "Arbabians Cafe" }],
   },
 };
 
