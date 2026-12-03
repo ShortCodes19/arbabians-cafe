@@ -19,8 +19,18 @@ const accent = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Arbabians Cafe",
-  description: "A cozy corner for great coffee, food and good times.",
+  metadataBase: new URL("https://arbabians-cafe-iota.vercel.app/"),
+  title: "Arbabians Cafe | Eat · Drink · Relax",
+  description:
+    "A cozy place for pizza, sandwiches, rolls, tea and cold drinks. Come hang out at Arbabians Cafe.",
+  openGraph: {
+    title: "Arbabians Cafe",
+    description: "A cozy place for good food and a good mood.",
+    url: "/",
+    siteName: "Arbabians Cafe",
+    type: "website",
+    images: [{ url: "/cafe.png", alt: "Arbabians Cafe" }],
+  },
 };
 
 export default function RootLayout({
