@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Lato, Dancing_Script } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
 
 const heading = Playfair_Display({
   subsets: ["latin"],
@@ -43,7 +44,7 @@ export default function RootLayout({
       <body
         className={`${heading.variable} ${body.variable} ${accent.variable}`}
       >
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );

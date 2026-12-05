@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { categories, menuItems } from "@/data/menu";
 import SectionHeading from "./SectionHeading";
+import { useCart } from "@/context/CartContext";
 
 const MenuSection = () => {
   const [selectedCategory, setSelectedCategory] = useState("Pizza");
+
+  const { addToCart } = useCart();
 
   const filteredItems = menuItems.filter(
     (item) => item.category === selectedCategory,
@@ -58,6 +61,12 @@ const MenuSection = () => {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-coffee">{item.description}</p>
+                <button
+                  className="bg-espresso text-cream px-3 py-1 mt-2 rounded-2xl cursor-pointer hover:bg-coffee duration-300"
+                  onClick={() => addToCart(item)}
+                >
+                  Add
+                </button>
               </div>
             </div>
           ))}

@@ -24,3 +24,36 @@ body {
   color: var(--color-espresso);
   font-family: var(--font-body), sans-serif;
 }
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawCheck {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-draw-check {
+  animation: drawCheck 0.4s ease-out 0.25s forwards;
+  clip-path: inset(0 100% 0 0);
+}
