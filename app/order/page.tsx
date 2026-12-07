@@ -12,6 +12,7 @@ import { BsCashStack, BsCreditCard2Front } from "react-icons/bs";
 import { ShoppingCart } from "lucide-react";
 import OrderConfirmation from "@/components/OrderConfirmation";
 import { Order } from "@/data/Order";
+import { supabase } from "@/lib/supabase";
 
 const formatPrice = (value: number) =>
   value.toLocaleString("en-US", {
@@ -33,7 +34,7 @@ const OrderPage = () => {
     return sum + item.menu.price * item.quantity;
   }, 0);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (cart.length === 0) {
       return;
@@ -53,6 +54,23 @@ const OrderPage = () => {
       total,
       transaction,
     };
+
+    const { error } = await supabase.from("orders").insert({
+      customer_name: name,
+      customer_phone: phone,
+      address,
+      area,
+      notes: notes || null,
+      payment_method: paymentMethod,
+      transaction_id: transaction,
+      items: cart,
+      total,
+    });
+
+    if (error) {
+      alert("Something went wrong, please try again");
+      return;
+    }
 
     setPlaceOrder(order);
     clearCart();
@@ -120,7 +138,7 @@ const OrderPage = () => {
                 >
                   <div className="inline-flex gap-2">
                     <img
-                      src={item.menu.image}
+                      src={item.menu.image ?? undefined}
                       alt={item.menu.name}
                       className="object-cover w-20 h-20 md:w-30 aspect-square rounded-2xl bg-gold"
                     />

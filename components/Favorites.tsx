@@ -1,9 +1,9 @@
-import { favoriteIds, menuItems } from "@/data/menu";
+import { favoriteIds, MenuItem } from "@/data/menu";
 import SectionHeading from "./SectionHeading";
-import { Coffee, CoffeeIcon, HeartHandshake, LucideCoffee } from "lucide-react";
+import { HeartHandshake, LucideCoffee } from "lucide-react";
 
-const Favorites = () => {
-  const favorites = menuItems.filter((item) => favoriteIds.includes(item.id));
+const Favorites = ({ items }: { items: MenuItem[] }) => {
+  const favorites = items.filter((item) => favoriteIds.includes(item.id));
   return (
     <section
       id="favorites"
@@ -20,7 +20,7 @@ const Favorites = () => {
                 className="flex flex-col overflow-hidden rounded-xl bg-coffee text-center text-cream shadow-lg"
               >
                 <img
-                  src={item.image}
+                  src={item.image ?? undefined}
                   alt={item.name}
                   className="h-44 w-full object-cover transition duration-500 hover:scale-105"
                 />

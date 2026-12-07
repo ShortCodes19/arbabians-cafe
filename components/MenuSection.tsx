@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { categories, menuItems } from "@/data/menu";
+import { categories, MenuItem } from "@/data/menu";
 import SectionHeading from "./SectionHeading";
 import { useCart } from "@/context/CartContext";
 
-const MenuSection = () => {
+const MenuSection = ({ items }: { items: MenuItem[] }) => {
   const [selectedCategory, setSelectedCategory] = useState("Pizza");
 
   const { addToCart } = useCart();
 
-  const filteredItems = menuItems.filter(
+  const filteredItems = items.filter(
     (item) => item.category === selectedCategory,
   );
 

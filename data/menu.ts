@@ -12,7 +12,7 @@ export type MenuItem = {
   category: string; // must match a Category name exactly
   price: number; // store the number, add "Rs." when displaying
   description: string;
-  image?: string;
+  image?: string | null;
 };
 
 export const categories: Category[] = [

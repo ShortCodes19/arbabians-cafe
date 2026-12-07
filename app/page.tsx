@@ -1,18 +1,23 @@
 import About from "@/components/About";
 import Categories from "@/components/Categories";
-import Favorites from "@/components/Favorites";
 import Hero from "@/components/Hero";
-import MenuSection from "@/components/MenuSection";
 import Footer from "@/components/Footer";
+import { Suspense } from "react";
+import MenuSectionLoader from "@/components/MenuSectionLoader";
+import { FavoritesLoader } from "@/components/FavoritesLoader";
 
 const Home = () => {
   return (
     <main>
       <Hero />
       <Categories />
-      <MenuSection />
+      <Suspense fallback={<div className="min-h-96" />}>
+        <MenuSectionLoader />
+      </Suspense>
       <About />
-      <Favorites />
+      <Suspense fallback={<div className="min-h-96" />}>
+        <FavoritesLoader />
+      </Suspense>
       <Footer />
     </main>
   );
