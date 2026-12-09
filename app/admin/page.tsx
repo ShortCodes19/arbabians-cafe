@@ -23,6 +23,7 @@ const AdminPanel = () => {
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loadError, setLoadError] = useState("");
   const [updateError, setUpdateError] = useState("");
+  const [view, setView] = useState<"active" | "history">("active");
 
   const router = useRouter();
 
@@ -85,6 +86,29 @@ const AdminPanel = () => {
     );
   };
 
+  const handleMarkPaid = async (order: OrderRow) => {
+    const { error } = await supabase
+      .from("orders")
+      .update({ is_paid: true })
+      .eq("id", order.id);
+
+    if (error) {
+      setUpdateError(error.message);
+      return;
+    }
+
+    setUpdateError("");
+    setOrders((prev) =>
+      prev.map((o) => (o.id === order.id ? { ...o, is_paid: true } : o)),
+    );
+  };
+
+  const isCompleted = (o: OrderRow) => o.status === "delivered" && o.is_paid;
+
+  const visibleOrders = orders.filter((o) =>
+    view === "history" ? isCompleted(o) : !isCompleted(o),
+  );
+
   return (
     <main className="min-h-dvh bg-vanilla pb-10">
       <nav className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-espresso/90 px-5 py-5 md:px-12 md:backdrop-blur-sm">
@@ -108,8 +132,25 @@ const AdminPanel = () => {
             Orders
           </h2>
           <p className="rounded-full bg-gold px-4 py-2 text-sm font-semibold">
-            {orders.length} {orders.length === 1 ? "order" : "orders"}
+            {visibleOrders.length}{" "}
+            {visibleOrders.length === 1 ? "order" : "orders"}
           </p>
+        </div>
+
+        <div className="mb-6 flex gap-2">
+          {(["active", "history"] as const).map((v) => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold capitalize cursor-pointer transition-colors ${
+                view === v
+                  ? "bg-espresso text-cream"
+                  : "bg-cream text-espresso hover:bg-gold"
+              }`}
+            >
+              {v}
+            </button>
+          ))}
         </div>
 
         {updateError && (
@@ -122,16 +163,20 @@ const AdminPanel = () => {
           <p className="rounded-2xl bg-cream p-6 text-red-700" role="alert">
             Couldn&apos;t load orders: {loadError}
           </p>
-        ) : orders.length === 0 ? (
+        ) : visibleOrders.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-espresso/20 bg-cream p-10 text-center">
-            <p className="font-heading text-xl font-semibold">No orders yet</p>
+            <p className="font-heading text-xl font-semibold">
+              {view === "active"
+                ? "No active orders"
+                : "No completed orders yet"}
+            </p>
             <p className="mt-1 text-sm text-espresso/70">
               New orders will appear here.
             </p>
           </div>
         ) : (
           <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {orders.map((order) => (
+            {visibleOrders.map((order) => (
               <article
                 key={order.id}
                 className="flex flex-col rounded-2xl border border-gold/20 bg-espresso p-5 text-cream shadow-lg shadow-espresso/20"
@@ -202,19 +247,32 @@ const AdminPanel = () => {
                     </p>
                   </div>
 
-                  {nextStatus[order.status] && (
-                    <button
-                      onClick={() => handleStatusChange(order)}
-                      className="mt-4 w-full rounded-2xl bg-gold px-4 py-2 font-semibold text-espresso cursor-pointer transition-colors hover:bg-cream"
-                    >
-                      Mark as {nextStatus[order.status]}
-                    </button>
-                  )}
-
                   {order.transaction_id && (
                     <p className="mt-2 text-xs text-cream/60">
                       Transaction: {order.transaction_id}
                     </p>
+                  )}
+
+                  {(nextStatus[order.status] || !order.is_paid) && (
+                    <div className="mt-4 flex flex-col gap-2">
+                      {nextStatus[order.status] && (
+                        <button
+                          onClick={() => handleStatusChange(order)}
+                          className="w-full rounded-2xl bg-gold px-4 py-2 font-semibold text-espresso cursor-pointer transition-colors hover:bg-cream"
+                        >
+                          Mark as {nextStatus[order.status]}
+                        </button>
+                      )}
+
+                      {!order.is_paid && (
+                        <button
+                          onClick={() => handleMarkPaid(order)}
+                          className="w-full rounded-2xl border border-gold px-4 py-2 font-semibold text-gold cursor-pointer transition-colors hover:bg-gold hover:text-espresso"
+                        >
+                          Mark as paid
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
               </article>
