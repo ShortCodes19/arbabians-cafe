@@ -15,6 +15,27 @@ const formatPrice = (value: number) =>
 const inputClass =
   "w-full rounded-lg border border-espresso/20 bg-white px-3 py-2 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold";
 
+// Shrinks any photo to max 1000px and turns it into a small JPEG,
+// so phone photos (3-5 MB) don't get rejected.
+const resizeImage = async (file: File): Promise<Blob> => {
+  const bitmap = await createImageBitmap(file);
+  const max = 1000;
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(
+      (blob) =>
+        blob ? resolve(blob) : reject(new Error("Could not process image")),
+      "image/jpeg",
+      0.85,
+    ),
+  );
+};
+
 const ItemsPanel = () => {
   const [items, setItems] = useState<AdminItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,6 +49,8 @@ const ItemsPanel = () => {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState("");
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
 
@@ -53,6 +76,28 @@ const ItemsPanel = () => {
 
   const categories = Array.from(new Set(items.map((i) => i.category)));
 
+  const clearPhoto = () => {
+    if (preview) URL.revokeObjectURL(preview);
+    setImageFile(null);
+    setPreview("");
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+
+    if (file && !file.type.startsWith("image/")) {
+      setFormError("Please choose an image file.");
+      return;
+    }
+
+    setFormError("");
+    clearPhoto();
+    if (file) {
+      setImageFile(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
   const handleToggle = async (item: AdminItem) => {
     const { error } = await supabase
       .from("menu_items")
@@ -73,6 +118,7 @@ const ItemsPanel = () => {
   };
 
   const resetForm = () => {
+    clearPhoto();
     setName("");
     setCategory("");
     setPrice("");
@@ -84,6 +130,7 @@ const ItemsPanel = () => {
   };
 
   const startEdit = (item: AdminItem) => {
+    clearPhoto();
     setEditingId(item.id);
     setName(item.name);
     setCategory(item.category);
@@ -105,15 +152,43 @@ const ItemsPanel = () => {
       return;
     }
 
+    setSaving(true);
+
+    // 1. If a new photo was chosen, upload it first and get its URL
+    let imageUrl: string | null = image || null;
+
+    if (imageFile) {
+      try {
+        const blob = await resizeImage(imageFile);
+        const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("menu-images")
+          .upload(path, blob, { contentType: "image/jpeg" });
+
+        if (uploadError) throw uploadError;
+
+        imageUrl = supabase.storage.from("menu-images").getPublicUrl(path)
+          .data.publicUrl;
+      } catch (err) {
+        setSaving(false);
+        setFormError(
+          err instanceof Error
+            ? `Photo upload failed: ${err.message}`
+            : "Photo upload failed.",
+        );
+        return;
+      }
+    }
+
+    // 2. Save the item with the image URL
     const values = {
       name: name.trim(),
       category,
       price: priceNumber,
       description: description.trim(),
-      image: image.trim() || null,
+      image: imageUrl,
     };
-
-    setSaving(true);
 
     if (editingId === null) {
       const { data, error } = await supabase
@@ -154,6 +229,8 @@ const ItemsPanel = () => {
       </div>
     );
   }
+
+  const shownImage = preview || image;
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -205,12 +282,25 @@ const ItemsPanel = () => {
             value={price}
             onChange={(e) => setPrice(e.target.value)}
           />
-          <input
-            className={inputClass}
-            placeholder="Image URL (optional)"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
-          />
+
+          <div className="flex items-center gap-3">
+            {shownImage && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={shownImage}
+                alt="Item preview"
+                className="h-12 w-12 shrink-0 rounded-lg object-cover"
+              />
+            )}
+            <input
+              key={editingId ?? "new"}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleFileChange}
+              className="w-full text-sm text-espresso file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-espresso file:px-3 file:py-2 file:text-sm file:font-semibold file:text-cream hover:file:bg-coffee"
+            />
+          </div>
+
           <textarea
             className={`${inputClass} md:col-span-2`}
             placeholder="Description"
