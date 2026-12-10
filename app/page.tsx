@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { Suspense } from "react";
 import MenuSectionLoader from "@/components/MenuSectionLoader";
 import { FavoritesLoader } from "@/components/FavoritesLoader";
+import FeedbackButton from "@/components/FeedbackButton";
 
 const Home = () => {
   return (
@@ -19,6 +20,7 @@ const Home = () => {
         <FavoritesLoader />
       </Suspense>
       <Footer />
+      <FeedbackButton />
     </main>
   );
 };

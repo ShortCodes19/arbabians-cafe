@@ -33,9 +33,7 @@ const Navbar = () => {
             <a href="#about" className="transition hover:text-gold">
               About
             </a>
-            <a href="#gallery" className="transition hover:text-gold">
-              Gallery
-            </a>
+
             <a href="#hours" className="transition hover:text-gold">
               Hours
             </a>
@@ -93,13 +91,7 @@ const Navbar = () => {
           >
             About
           </a>
-          <a
-            href="#gallery"
-            className="text-3xl text-gold duration-300 hover:text-cream"
-            onClick={() => setIsOpen(false)}
-          >
-            Gallery
-          </a>
+
           <a
             href="#hours"
             className="text-3xl text-gold duration-300 hover:text-cream"
