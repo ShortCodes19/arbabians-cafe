@@ -4,7 +4,7 @@ import { FloatingInput } from "@/components/Inputs";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BiArrowBack, BiSolidLogInCircle } from "react-icons/bi";
 
 const LoginPage = () => {
@@ -13,6 +13,17 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
+
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      if (data.session) {
+        router.replace("/admin/orders");
+      }
+    };
+
+    void checkSession();
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,7 +37,7 @@ const LoginPage = () => {
       });
       if (error) throw error;
 
-      router.push("/admin");
+      router.push("/admin/orders");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
