@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arbabians Cafe
 
-## Getting Started
+A full-stack cafe website where customers browse the menu and order for delivery, and the owner manages everything from an admin panel.
 
-First, run the development server:
+**Live site:** https://arbabians-cafe-iota.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Customers**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Menu with category tabs and search
+- Cart and delivery order form (cash on delivery or online payment)
+- Feedback form with star rating
+- Dark mode (remembers your choice)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Admin**
 
-## Learn More
+- Login-protected panel
+- Live orders with sound alert and status updates (new → preparing → out for delivery → delivered)
+- Mark orders as paid, order history
+- Add, edit, hide and show menu items, with photo upload
+- View customer feedback
 
-To learn more about Next.js, take a look at the following resources:
+## Tech stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js, React, TypeScript, Tailwind CSS, Supabase (database, auth, storage), Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run it locally
 
-## Deploy on Vercel
+1. Clone the repo and run `npm install`
+2. Create a `.env.local` file with your Supabase keys:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=...
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+   ```
+3. Run `npm run dev` and open http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## What I learned
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Supabase was completely new to me, so the backend (database, auth, storage) was the hardest part. I designed and built the frontend myself and learned the backend step by step with AI as a guide. The biggest takeaway was how data flows from a customer's order form into the database and then live into the admin panel.
