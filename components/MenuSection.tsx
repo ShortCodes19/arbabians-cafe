@@ -7,17 +7,31 @@ import { useCart } from "@/context/CartContext";
 
 const MenuSection = ({ items }: { items: MenuItem[] }) => {
   const [selectedCategory, setSelectedCategory] = useState("Pizza");
+  const [search, setSearch] = useState(""); // 1. new state
 
   const { addToCart } = useCart();
 
-  const filteredItems = items.filter(
-    (item) => item.category === selectedCategory,
-  );
+  // 2. search the whole menu if there's text, otherwise use the category
+  const query = search.trim().toLowerCase();
+  const filteredItems = query
+    ? items.filter((item) => item.name.toLowerCase().includes(query))
+    : items.filter((item) => item.category === selectedCategory);
 
   return (
     <section id="menu" className="scroll-mt-18 bg-latte px-6 py-16 md:px-12">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Our Menu" title="Taste the Difference" />
+
+        {/* 3. the search bar, between the heading and the tabs */}
+        <div className="mx-auto mb-6 max-w-md">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search the menu..."
+            className="w-full rounded-lg border border-ink/20 bg-page px-4 py-3 text-ink placeholder:text-ink/50 focus:outline-none focus:ring-2 focus:ring-gold"
+          />
+        </div>
 
         <div className="flex flex-wrap justify-center gap-3">
           {categories.map((category) => (
@@ -71,6 +85,17 @@ const MenuSection = ({ items }: { items: MenuItem[] }) => {
             </div>
           ))}
         </div>
+
+        {/* 4. message when nothing matches */}
+        {filteredItems.length === 0 && (
+          <p className="mt-10 text-center text-ink/70">
+            {query ? (
+              <>No items found for &quot;{search}&quot;.</>
+            ) : (
+              "No items in this category yet."
+            )}
+          </p>
+        )}
       </div>
     </section>
   );
