@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FaCartShopping } from "react-icons/fa6";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,6 +48,8 @@ const Navbar = () => {
               Visit Us →
             </a>
           </div>
+
+          <ThemeToggle />
 
           <Link href="/order" className="relative" aria-label="View cart">
             <FaCartShopping size={24} className="text-gold" />

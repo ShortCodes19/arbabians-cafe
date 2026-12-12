@@ -5,7 +5,7 @@ import { MessageCircleIcon, StarIcon, XIcon } from "lucide-react";
 import React, { useState } from "react";
 
 const inputClass =
-  "w-full rounded-lg border border-espresso/20 bg-white px-3 py-2 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold";
+  "w-full rounded-lg border border-ink/20 bg-page px-3 py-2 text-sm text-ink placeholder:text-ink/50 focus:outline-none focus:ring-2 focus:ring-gold";
 
 const FeedbackButton = () => {
   const [open, setOpen] = useState(false);
@@ -69,16 +69,16 @@ const FeedbackButton = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-cream p-6 shadow-xl"
+            className="w-full max-w-md rounded-2xl bg-surface p-6 text-ink shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-heading text-2xl font-bold text-espresso">
+              <h2 className="font-heading text-2xl font-bold text-ink">
                 {sent ? "Thank you!" : "Share your feedback"}
               </h2>
               <button
                 onClick={handleClose}
                 aria-label="Close"
-                className="cursor-pointer text-espresso"
+                className="cursor-pointer text-ink"
               >
                 <XIcon size={22} />
               </button>
@@ -86,12 +86,12 @@ const FeedbackButton = () => {
 
             {sent ? (
               <div>
-                <p className="text-espresso/80">
+                <p className="text-ink/80">
                   Your feedback was sent. We really appreciate it!
                 </p>
                 <button
                   onClick={handleClose}
-                  className="mt-4 w-full rounded-lg bg-espresso px-4 py-3 text-sm font-semibold text-gold cursor-pointer transition-colors hover:bg-coffee"
+                  className="mt-4 w-full rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-espresso cursor-pointer transition-colors hover:bg-cream"
                 >
                   Close
                 </button>
@@ -118,9 +118,7 @@ const FeedbackButton = () => {
                       <StarIcon
                         size={30}
                         className={
-                          n <= rating
-                            ? "fill-gold text-gold"
-                            : "text-espresso/30"
+                          n <= rating ? "fill-gold text-gold" : "text-ink/30"
                         }
                       />
                     </button>
@@ -137,7 +135,10 @@ const FeedbackButton = () => {
                 />
 
                 {error && (
-                  <p className="text-sm font-medium text-red-700" role="alert">
+                  <p
+                    className="text-sm font-medium text-red-700 dark:text-red-300"
+                    role="alert"
+                  >
                     {error}
                   </p>
                 )}
@@ -145,7 +146,7 @@ const FeedbackButton = () => {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full rounded-lg bg-espresso px-4 py-3 text-sm font-semibold text-gold cursor-pointer transition-colors hover:bg-coffee disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-espresso cursor-pointer transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? "Sending..." : "Send feedback"}
                 </button>

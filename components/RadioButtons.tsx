@@ -22,12 +22,12 @@ export function RadioButton({
 
       <label
         htmlFor={id}
-        className={`flex w-full cursor-pointer items-center justify-between rounded-lg border-2 border-espresso/30 bg-vanilla px-4 py-3.5 text-left text-espresso transition-all duration-200
+        className={`flex w-full cursor-pointer items-center justify-between rounded-lg border-2 border-ink/30 bg-page px-4 py-3.5 text-left text-ink transition-all duration-200
           hover:border-caramel/60
-          hover:bg-cream/60
+          hover:bg-surface/60
           peer-checked:border-caramel
-          peer-checked:bg-cream
-          peer-checked:text-espresso
+          peer-checked:bg-surface
+          peer-checked:text-ink
           peer-checked:shadow-sm
           peer-focus-visible:ring-2
           peer-focus-visible:ring-gold
@@ -35,14 +35,14 @@ export function RadioButton({
       >
         <div className="flex items-center gap-3">
           {icon && (
-            <span className="text-xl text-caramel transition-colors [.peer:checked~label_&]:text-coffee">
+            <span className="text-xl text-caramel transition-colors [.peer:checked~label_&]:text-ink">
               {icon}
             </span>
           )}
           <div>
-            <p className="text-sm font-semibold text-espresso">{title}</p>
+            <p className="text-sm font-semibold text-ink">{title}</p>
             {description && (
-              <p className="text-xs text-coffee/75">{description}</p>
+              <p className="text-xs text-ink/75">{description}</p>
             )}
           </div>
         </div>

@@ -13,6 +13,7 @@ import { ShoppingCart } from "lucide-react";
 import OrderConfirmation from "@/components/OrderConfirmation";
 import { Order } from "@/data/Order";
 import { supabase } from "@/lib/supabase";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const formatPrice = (value: number) =>
   value.toLocaleString("en-US", {
@@ -25,6 +26,7 @@ const OrderPage = () => {
 
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [placeOrder, setPlaceOrder] = useState<Order | null>(null);
+  const [sending, setSending] = useState(false);
 
   const cartCount = cart.reduce((total, item) => {
     return total + item.quantity;
@@ -36,7 +38,7 @@ const OrderPage = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (cart.length === 0) {
+    if (sending || cart.length === 0) {
       return;
     }
     const formData = new FormData(e.currentTarget);
@@ -55,6 +57,8 @@ const OrderPage = () => {
       transaction,
     };
 
+    setSending(true);
+
     const { error } = await supabase.from("orders").insert({
       customer_name: name,
       customer_phone: phone,
@@ -66,6 +70,8 @@ const OrderPage = () => {
       items: cart,
       total,
     });
+
+    setSending(false);
 
     if (error) {
       alert("Something went wrong, please try again");
@@ -92,30 +98,34 @@ const OrderPage = () => {
           <Link href="/" className="font-heading text-xl font-bold text-cream">
             Arbabians Cafe
           </Link>
-          <div className="relative" aria-label="View cart">
-            <FaCartShopping size={24} className="text-gold" />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-cream text-xs font-semibold text-red-500">
-                {cartCount}
-              </span>
-            )}
+
+          <div className="flex gap-2">
+            <ThemeToggle />
+            <div className="relative" aria-label="View cart">
+              <FaCartShopping size={24} className="text-gold" />
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-cream text-xs font-semibold text-red-500">
+                  {cartCount}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </nav>
 
-      <section className="px-5 py-10 pt-30 bg-cream h-auto">
+      <section className="px-5 py-10 pt-30 bg-surface h-auto">
         <div className="mb-9">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.35em] text-caramel">
             Almost there
           </p>
-          <h2 className="font-heading text-3xl font-bold text-espresso md:text-4xl">
+          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
             Your Order
           </h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
           {/* Summary Cart */}
-          <div className="bg-vanilla rounded-2xl p-5 shadow-md h-auto">
+          <div className="bg-page rounded-2xl p-5 shadow-md h-auto">
             <div className="flex justify-between items-center mb-9">
               <h2 className="text-2xl font-heading font-semibold">
                 Order Summary
@@ -144,7 +154,7 @@ const OrderPage = () => {
                     />
 
                     <div>
-                      <p className="text-espresso text-lg font-semibold">
+                      <p className="text-ink text-lg font-semibold">
                         {item.menu.name}
                       </p>
                       <p>
@@ -178,7 +188,7 @@ const OrderPage = () => {
           </div>
 
           {/* Details Form */}
-          <div className="bg-vanilla rounded-2xl overflow-hidden p-5 shadow-md">
+          <div className="bg-page rounded-2xl overflow-hidden p-5 shadow-md">
             <h2 className="text-2xl font-heading font-semibold mb-6">
               Delivery Details
             </h2>
@@ -249,11 +259,12 @@ const OrderPage = () => {
 
                 <button
                   type="submit"
-                  className="mt-2 w-full rounded-lg bg-espresso px-4 py-3 text-sm font-semibold text-gold transition-colors hover:bg-coffee cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold"
+                  disabled={sending}
+                  className="mt-2 w-full rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-espresso transition-colors hover:bg-cream cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <p>
-                    Place Order
-                    {total > 0 && (
+                    {sending ? "Placing order..." : "Place Order"}
+                    {!sending && total > 0 && (
                       <span className="font-accent"> - Rs. {total}</span>
                     )}
                   </p>

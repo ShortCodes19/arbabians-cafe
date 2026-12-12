@@ -10,7 +10,7 @@ const SectionHeading = ({
       <p className="mb-2 text-xs font-bold uppercase tracking-[0.35em] text-caramel">
         {eyebrow}
       </p>
-      <h2 className="font-heading text-3xl font-bold text-espresso md:text-4xl">
+      <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
         {title}
       </h2>
       <div className="mx-auto mt-4 h-px w-20 bg-caramel" />

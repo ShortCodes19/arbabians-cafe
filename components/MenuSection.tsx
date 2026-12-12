@@ -27,7 +27,7 @@ const MenuSection = ({ items }: { items: MenuItem[] }) => {
               className={`rounded-full border border-caramel px-5 py-2 transition ${
                 selectedCategory === category.name
                   ? "bg-caramel text-cream"
-                  : "text-coffee hover:bg-caramel/20"
+                  : "text-ink hover:bg-caramel/20"
               }`}
             >
               {category.name}
@@ -39,7 +39,7 @@ const MenuSection = ({ items }: { items: MenuItem[] }) => {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="overflow-hidden rounded-xl bg-cream shadow-md"
+              className="overflow-hidden rounded-xl bg-surface shadow-md"
             >
               <div className="h-40 bg-coffee">
                 {item.image && (
@@ -53,16 +53,16 @@ const MenuSection = ({ items }: { items: MenuItem[] }) => {
 
               <div className="p-5">
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="font-heading text-lg font-bold text-espresso">
+                  <h3 className="font-heading text-lg font-bold text-ink">
                     {item.name}
                   </h3>
                   <span className="shrink-0 whitespace-nowrap font-bold text-caramel">
                     Rs. {item.price}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-coffee">{item.description}</p>
+                <p className="mt-2 text-sm text-ink">{item.description}</p>
                 <button
-                  className="bg-espresso text-cream px-3 py-1 mt-2 rounded-2xl cursor-pointer hover:bg-coffee duration-300"
+                  className="bg-gold text-espresso px-3 py-1 mt-2 rounded-2xl cursor-pointer hover:bg-caramel hover:text-cream duration-300"
                   onClick={() => addToCart(item)}
                 >
                   Add

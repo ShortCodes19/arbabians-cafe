@@ -7,7 +7,7 @@ const Favorites = ({ items }: { items: MenuItem[] }) => {
   return (
     <section
       id="favorites"
-      className="scroll-mt-24 bg-cream px-6 py-16 md:px-12"
+      className="scroll-mt-24 bg-surface px-6 py-16 md:px-12"
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
@@ -46,11 +46,11 @@ const Favorites = ({ items }: { items: MenuItem[] }) => {
             Opening Hours
           </p>
 
-          <h2 className="mb-8 font-heading text-3xl font-bold text-espresso md:text-4xl">
+          <h2 className="mb-8 font-heading text-3xl font-bold text-ink md:text-4xl">
             Visit Us Anytime
           </h2>
 
-          <div className="space-y-5 text-sm text-coffee">
+          <div className="space-y-5 text-sm text-ink">
             <div className="flex items-center justify-between gap-3">
               <span className="font-bold">Mon – Thu</span>
               <span>8:00 AM – 11:00 PM</span>

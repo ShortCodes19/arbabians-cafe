@@ -2,6 +2,7 @@ import { Order } from "@/data/Order";
 import Link from "next/link";
 import { BiArrowBack } from "react-icons/bi";
 import { FaCheck } from "react-icons/fa6";
+import ThemeToggle from "./ThemeToggle";
 
 type Props = { order: Order; onDone: () => void };
 
@@ -19,12 +20,13 @@ const OrderConfirmation = ({ order, onDone }: Props) => {
           <Link href="/" className="font-heading text-xl font-bold text-cream">
             Arbabians Cafe
           </Link>
+          <ThemeToggle />
         </div>
       </nav>
 
       <section className="px-5 py-10 pt-30  h-auto">
         <div className="flex justify-between items-center mb-9">
-          <h2 className="font-heading text-3xl font-bold text-espresso md:text-4xl">
+          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
             Order Confirmation
           </h2>
           <Link

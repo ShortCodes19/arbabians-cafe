@@ -4,7 +4,7 @@ import { Pizza } from "lucide-react";
 
 const Categories = () => {
   return (
-    <section id="categories" className="bg-cream px-6 py-16 md:px-12 mt-8">
+    <section id="categories" className="bg-surface px-6 py-16 md:px-12 mt-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Our Menu Categories"
